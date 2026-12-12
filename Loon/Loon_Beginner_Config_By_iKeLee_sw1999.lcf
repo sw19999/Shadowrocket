@@ -1,0 +1,97 @@
+# Loon 入门配置 - 此配置文件适合新手，仅包含一个策略组，便于新手快速上手。
+# Date: 2026-12-12 12:00:00 修改 By sw1999
+# Author: https://t.me/iKeLee
+# 更多插件可前往 https://hub.kelee.one 安装
+
+[General]
+ip-mode = dual
+ipv6-vif = auto
+dns-server=system
+sni-sniffing=true
+disable-stun=true
+dns-reject-mode=LoopbackIP
+domain-reject-mode=DNS
+udp-fallback-mode=REJECT
+wifi-access-http-port=7222
+wifi-access-socks5-port=7221
+allow-wifi-access=false
+interface-mode=auto
+test-timeout=5
+disconnect-on-policy-change=false
+internet-test-url=http://connectivitycheck.platform.hicloud.com/generate_204
+proxy-test-url=http://www.gstatic.com/generate_204
+resource-parser=https://raw.githubusercontent.com/sub-store-org/Sub-Store/release/sub-store-parser.loon.min.js
+geoip-url=https://geodata.kelee.one/Country-Masaiki.mmdb
+ipasn-url=https://geodata.kelee.one/GeoLite2-ASN-P3TERX.mmdb
+skip-proxy=192.168.0.0/16, 10.0.0.0/8, 172.16.0.0/12, localhost, *.local, e.crashlynatics.com
+bypass-tun=10.0.0.0/8, 100.64.0.0/10, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.0.0.0/24, 192.0.2.0/24, 192.88.99.0/24, 192.168.0.0/16, 198.51.100.0/24, 203.0.113.0/24, 224.0.0.0/4, 255.255.255.255/32
+
+[Proxy]
+
+[Remote Proxy]
+
+[Remote Filter]
+全球节点=NameRegex, FilterKey="^(?=.*(.))(?!.*((?i)群|邀请|返利|循环|官网|客服|网站|网址|获取|订阅|流量|到期|机场|下次|版本|官址|备用|过期|已用|联系|邮箱|工单|贩卖|通知|倒卖|防止|国内|地址|频道|无法|说明|使用|提示|特别|访问|支持|教程|关注|更新|作者|加入|超时|收藏|福利|邀请|好友|失联|(\b(USE|USED|TOTAL|EXPIRE|EMAIL|Panel|Channel|Author|Traffic)(\d+)?\b|(\d{4}-\d{2}-\d{2}|\dG)))).*$"
+
+[Proxy Group]
+全球手动策略=select, 全球节点, img-url=https://raw.githubusercontent.com/Orz-3/mini/master/Color/Global.png
+
+[Rule]
+# 当配置文件中没有任何有效策略组时，Loon将使用内置的PROXY策略组
+# 当配置文件中存在有效的策略组时，内置的PROXY策略组将不再允许被调用，仅可使用用户配置的策略组
+# 配置文件已自带远程GEOIP, cn, DIRECT规则，请勿在此添加
+# 请勿修改远程CN REGION规则的排序甚至删除
+FINAL, 全球手动策略
+
+[Remote Rule]
+https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list, policy=DIRECT, tag=国内域名, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/ChinaIPs_rules_34a9221fa066bb18.list, policy=DIRECT, tag=国内域名, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/ChinaASN_rules_4404b37b2d7a7437.list, policy=DIRECT, tag=国内ASN, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_92f7f17d8451b74a.list, policy=REJECT, tag=Advertising 去广告, enabled=false
+https://magicrule.pages.dev/data/_shared/artifacts/Microsoft_rules_7fd3d40967dabeef.list, policy=DIRECT, tag=Microsoft.list, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/ChinaGame_rules_f2b2794467b8111e.list, policy=DIRECT, tag=ChinaGame.list, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/SteamCN_rules_f86755549ad8ec69.list, policy=DIRECT, tag=SteamCN.list, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Apple_rules_50be57f093bd1fff.list, policy=DIRECT, tag=Apple, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Steam_rules_b6c1b99150c9ec4a.list, policy=全球手动策略, tag=Steam.list, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Speedtest_rules_6431e293aaca07be.list, policy=全球手动策略, tag=Speedtest, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_02fb1aed89680882.list, policy=全球手动策略, tag=GitHub, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Cloudflare_rules_0b5a777a5d47686a.list, policy=全球手动策略, tag=Cloudflare, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Facebook_rules_d466caed63d7550c.list, policy=全球手动策略, tag=Facebook, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Whatsapp_rules_a176cc536b62182d.list, policy=全球手动策略, tag=Whatsapp, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/TikTok_rules_f1418ba5f368c034.list, policy=全球手动策略, tag=TikTok, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Twitter_rules_0924ca0971e18745.list, policy=全球手动策略, tag=Twitter, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/YouTube_rules_329ca26de78c21fe.list, policy=全球手动策略, tag=Youtube, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Telegram_rules_4acef626d1aec7ca.list, policy=全球手动策略, tag=Telegram, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Instagram_rules_7a25b214a1a8549b.list, policy=全球手动策略, tag=Instagram, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Gemini_rules_8da136e527c6fa11.list, policy=全球手动策略, tag=Genmini, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/OpenAI_rules_f362ba1006ae0e0c.list, policy=全球手动策略, tag=ChatGPT, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/GlobalAI_rules_7591fffa97b1e679.list, policy=全球手动策略, tag=AI.lsr, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Google_rules_0804a8c31c599a1e.list, policy=全球手动策略, tag=Google分流, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Global_rules_b5f3bb33d8a4698a.list, policy=全球手动策略, tag=Global, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/TVB_rules_f92e20ecb51eff21.list, policy=全球手动策略, tag=TVB, enabled=true
+https://rule-26r.pages.dev/data/_shared/artifacts/NowTV_rules_5ac1861177fd5b94.list, policy=全球手动策略, tag=NowTV, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Lan_rules_a7096f98ad43c9dc.list, policy=DIRECT, tag=国内局域网, enabled=true
+https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=geoip, enabled=true
+
+
+[Host]
+
+[Rewrite]
+
+[Script]
+
+[Plugin]
+https://kelee.one/Tool/Loon/Lpx/Block_HTTPDNS.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BlockAdvertisers.lpx, pin=true, enabled=true
+https://kelee.one/Tool/Loon/Lpx/QuickSearch.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Prevent_DNS_Leaks.lpx, policy=全球手动策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Node_detection_tool.lpx, enabled=true
+https://kelee.one/Tool/Loon/Lpx/BoxJs.lpx, policy=全球手动策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Sub-Store.lpx, policy=全球手动策略, enabled=true
+https://kelee.one/Tool/Loon/Lpx/Script-Hub.lpx, policy=全球手动策略, enabled=true
+
+[Mitm]
+hostname=
+ca-p12=
+ca-passphrase=
+skip-server-cert-verify=false

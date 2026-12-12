@@ -49,7 +49,7 @@ FINAL, 全球手动策略
 
 [Remote Rule]
 https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list, policy=DIRECT, tag=国内域名, enabled=true
-https://magicrule.pages.dev/data/_shared/artifacts/ChinaIPs_rules_34a9221fa066bb18.list, policy=DIRECT, tag=国内域名, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/ChinaIPs_rules_34a9221fa066bb18.list, policy=DIRECT, tag=国内IPs, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/ChinaASN_rules_4404b37b2d7a7437.list, policy=DIRECT, tag=国内ASN, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/ChinaMedia_rules_ea2d0c525bf1fe29.list, policy=DIRECT, tag=国内媒体, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_92f7f17d8451b74a.list, policy=REJECT, tag=Advertising 去广告, enabled=false

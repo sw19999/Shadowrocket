@@ -4,8 +4,8 @@
 # 更多插件可前往 https://hub.kelee.one 安装
 
 [General]
-ip-mode=v4-only
-ipv6-vif=off
+ip-mode=dual
+ipv6-vif=auto
 dns-server=system
 sni-sniffing=true
 disable-stun=true
@@ -51,14 +51,15 @@ FINAL, 全球手动策略
 https://magicrule.pages.dev/data/_shared/artifacts/China_rules_25adbc0394103807.list, policy=DIRECT, tag=国内域名, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/ChinaIPs_rules_34a9221fa066bb18.list, policy=DIRECT, tag=国内域名, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/ChinaASN_rules_4404b37b2d7a7437.list, policy=DIRECT, tag=国内ASN, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/ChinaMedia_rules_ea2d0c525bf1fe29.list, policy=DIRECT, tag=国内媒体, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Advertising_rules_92f7f17d8451b74a.list, policy=REJECT, tag=Advertising 去广告, enabled=false
-https://magicrule.pages.dev/data/_shared/artifacts/Microsoft_rules_7fd3d40967dabeef.list, policy=DIRECT, tag=Microsoft.list, enabled=true
-https://magicrule.pages.dev/data/_shared/artifacts/ChinaGame_rules_f2b2794467b8111e.list, policy=DIRECT, tag=ChinaGame.list, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_02fb1aed89680882.list, policy=全球手动策略, tag=GitHub, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/ChinaGame_rules_f2b2794467b8111e.list, policy=DIRECT, tag=国内Game.list, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/SteamCN_rules_f86755549ad8ec69.list, policy=DIRECT, tag=SteamCN.list, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Apple_rules_50be57f093bd1fff.list, policy=DIRECT, tag=Apple, enabled=true
+https://magicrule.pages.dev/data/_shared/artifacts/Microsoft_rules_7fd3d40967dabeef.list, policy=DIRECT, tag=Microsoft.list, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Steam_rules_b6c1b99150c9ec4a.list, policy=全球手动策略, tag=Steam.list, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Speedtest_rules_6431e293aaca07be.list, policy=全球手动策略, tag=Speedtest, enabled=true
-https://magicrule.pages.dev/data/_shared/artifacts/GitHub_rules_02fb1aed89680882.list, policy=全球手动策略, tag=GitHub, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Cloudflare_rules_0b5a777a5d47686a.list, policy=全球手动策略, tag=Cloudflare, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Facebook_rules_d466caed63d7550c.list, policy=全球手动策略, tag=Facebook, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Whatsapp_rules_a176cc536b62182d.list, policy=全球手动策略, tag=Whatsapp, enabled=true
@@ -76,7 +77,6 @@ https://magicrule.pages.dev/data/_shared/artifacts/TVB_rules_f92e20ecb51eff21.li
 https://rule-26r.pages.dev/data/_shared/artifacts/NowTV_rules_5ac1861177fd5b94.list, policy=全球手动策略, tag=NowTV, enabled=true
 https://magicrule.pages.dev/data/_shared/artifacts/Lan_rules_a7096f98ad43c9dc.list, policy=DIRECT, tag=国内局域网, enabled=true
 https://kelee.one/Tool/Loon/Lsr/REGION_SPLITTER.lsr, policy=DIRECT, tag=geoip, enabled=true
-
 
 [Host]
 
